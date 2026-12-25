@@ -50,8 +50,8 @@ Both boards stay outside the kit. Only small sensors, lights and thin wires go o
 - **On the run:** 30 AWG wire. The sensors share 3.3V and ground, with a resistor of about 150 ohms at each emitter.
 - **Route:** along the outside of the wooden edges, down an upright to the base, then out at the side away from the crank. Keep clear of the gears, lift and swinging parts.
 - **Unplugging:** the wires end at a connector fixed to the base.
-- **Light strip:** its own three-wire cable, kept apart from the sensor cable.
-- **In the box:** a 10k resistor from each beam signal to 3.3V, and the level shifter for the lights.
+- **Lights:** their own cable, kept apart from the sensor cable.
+- **In the box:** a 10k resistor from each beam signal to 3.3V, and the level shifter if the lights need one.
 
 ### When to fit them
 
@@ -84,9 +84,17 @@ Six beams: hopper exit, top of the lift, the start and end of the zigzag ledges,
 
 ## Lights and power
 
-- WS2812 addressable LEDs, about 20, behind the acrylic. The kit's own lights could stay as a background glow, or be swapped for these.
-- Allow [20 mA each typically, 60 mA at worst](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels): 0.4 A to 1.2 A for 20. They get their own 5V supply, with the grounds joined.
-- A [74AHCT125](https://learn.adafruit.com/neopixel-levelshifter.md?view=all) lifts the 3.3V data signal to 5V.
+**Wait for the kit before buying any lights.** Its own lights may be enough, and these are already here from [pihut-advent](https://github.com/abuxton/pihut-advent):
+
+| Lights | Where they could go |
+|---|---|
+| [15-LED strand](https://github.com/abuxton/pihut-advent/blob/main/let-it-glow/day10/README.md) on soft wire | Threaded along the track. Best fit for lights that follow the marbles |
+| [12-LED ring](https://github.com/abuxton/pihut-advent/blob/main/let-it-glow/day08/README.md) | Behind the big clear gear wheel, or as a hopper gauge |
+| [Two 10 mm addressable LEDs](https://github.com/abuxton/pihut-advent/blob/main/let-it-glow/day06/README.md) | Single spots, such as a stuck-marble warning |
+
+- **Colour order differs:** the strand wants blue, green, red and the ring wants green, red, blue. Give each its own data pin.
+- **Power:** allow [20 mA per LED typically, 60 mA at worst](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels). The strand and ring together need 0.5 A to 1.6 A, so use a separate 5V supply with the grounds joined, and keep them dim.
+- **Data signal:** the ESP32 sends 3.3V and the LEDs run at 5V. They already worked straight from the Pico, which is also 3.3V, so try that first. A [74AHCT125](https://learn.adafruit.com/neopixel-levelshifter.md?view=all) is the fix if they flicker on the longer cable.
 - Beam sensors run from 3.3V, so nothing at 5V reaches an ESP32 pin.
 
 ## Dashboard and remote
@@ -94,6 +102,10 @@ Six beams: hopper exit, top of the lift, the start and end of the zigzag ledges,
 - The [round LCD](https://waveshare.com/wiki/ESP32-S3-Touch-LCD-1.28) (240 x 240, touch) shows the hopper count in the middle, marbles as dots round the rim and crank speed on a second page.
 - The Nano sends one small message per event. The dashboard, the Pi and the 3D model all use the same messages.
 - ESP-NOW and Wi-Fi share one radio channel, so stage 7 has to keep both boards on the router's channel.
+
+## How each stage is built
+
+Every building, wiring or programming stage is a do-nothing script lesson, in the style of [pihut-advent](https://github.com/abuxton/pihut-advent). The steps are in the [stage guide](../../stages/README.md).
 
 ## To check on the real kit
 

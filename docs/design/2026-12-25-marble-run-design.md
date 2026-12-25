@@ -1,6 +1,6 @@
 # Marble run design
 
-**Status:** first draft, for adam to review. The layout is read from one product photo, and the 8 mm marble size is an assumption until the kit has been measured.
+**Status:** first draft, for adam to review. The layout is read from two product photos, and the 8 mm marble size is an assumption until the kit has been measured.
 
 ## Goals
 
@@ -21,13 +21,22 @@ flowchart LR
   N -.->|Wi-Fi, later| P[Raspberry Pi<br/>remote view and 3D]
 ```
 
-## What the kit photo shows
+## What the kit photos show
+
+It measures 20.5 x 22.5 cm and stands 20 cm tall. That's printed on the photo; the rest is a best guess.
 
 - **Marbles** look like polished steel, so they block infrared completely.
 - **Track floors are clear acrylic** with dark wooden edges. A beam can probably shine up through the floor, with nothing sticking out into the track.
 - **Sections:** a lift tower on the left, a big clear gear wheel at the top, a stack of zigzag ledges on the right, a looping ramp in the middle and a lower deck with posts.
 - **There may be two ways down:** the zigzag ledges and the looping ramp.
-- **The acrylic glows blue-white,** so the kit seems to come with its own lights.
+- **Lights show in three places:** white on the lower deck, red in the zigzag stack and blue-green by the gears. The kit probably comes with them.
+
+## Where the electronics go
+
+- **Nano ESP32: inside the base.** It's an open frame that sits flat on the desk, with wide gaps between the rails. The board is only [18 x 45 mm](https://store-usa.arduino.cc/nano-esp32), so it can sit on a small added tray, ideally under the raised lower deck, clear of the gears and crank.
+- **Not underneath:** there's no visible space below the frame. Short feet would make some if it's needed.
+- **Round LCD:** separate, on the desk.
+- **Wiring:** the full-size breadboard is for stages 1 and 2. From stage 3, use a mini breadboard or a small soldered board.
 
 ## Sensing
 
@@ -41,7 +50,7 @@ Infrared light beams across the track are the main sensor. They never touch the 
 | Lever switch | Unlikely to work. An 8 mm steel marble weighs about 2 g |
 | Magnet and Hall sensor | **Use for the crank.** Keep the magnet away from steel marbles |
 
-- **Speed:** a marble that has dropped 10 cm rolls at 1.2 m/s at most. If it's 8 mm across, it blocks the beam for about 7 ms. The [beam pair](https://www.adafruit.com/products/2167) responds in under 2 ms.
+- **Speed:** even after dropping the full 20 cm height, a marble rolls at 1.7 m/s at most. If it's 8 mm across, it blocks the beam for about 5 ms. The [beam pair](https://www.adafruit.com/products/2167) responds in under 2 ms.
 - **Touching marbles** can look like one long marble, so counting beams go where marbles travel singly.
 - **Sunlight** [contains infrared](https://learn.adafruit.com/ir-breakbeam-sensors.md?view=all), so the receivers need shading.
 

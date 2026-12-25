@@ -1,4 +1,4 @@
-// Stage 1: one beam, one light.
+// Stage 1, third sketch: count the marbles.
 //
 // A marble rolls through an infrared beam. The light blinks, and the serial
 // monitor says how many marbles have passed and how long each blocked the beam.

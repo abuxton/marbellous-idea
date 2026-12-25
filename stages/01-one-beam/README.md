@@ -9,6 +9,16 @@ Roll a marble through an infrared beam. A light blinks and the marble gets count
 - An LED, a 220 Ω resistor and a breadboard
 - Any marble
 
+## Lesson
+
+```bash
+./stages/01-one-beam/teach.sh --help      # what's covered, modes, keys
+./stages/01-one-beam/teach.sh --dry-run   # read it all, run nothing
+./stages/01-one-beam/teach.sh             # step by step
+```
+
+It's a do-nothing script: every step explains itself, and nothing runs unless you choose it.
+
 ## Wiring
 
 Wire it with the USB cable unplugged.
@@ -25,25 +35,25 @@ Wire it with the USB cable unplugged.
 
 **3V3, not 5V.** The ESP32's pins are 3.3V only.
 
-## Building it
+**Leave the circuit as it is for stage 2.**
 
-```bash
-./stages/01-one-beam/teach.sh --dry-run   # read it all, run nothing
-./stages/01-one-beam/teach.sh             # step by step
-```
+## Sketches
 
-You should see something like this:
+| Sketch | What it does | New idea |
+|---|---|---|
+| [`light_test`](light_test/light_test.ino) | Blinks the LED | The LED is wired up |
+| [`beam_test`](beam_test/beam_test.ino) | LED on while the beam is blocked | Reading the beam, HIGH and LOW |
+| [`one_beam`](one_beam/one_beam.ino) | Counts marbles and times them | An interrupt, so fast marbles aren't missed |
+
+The counting rule is in [`beam_gate.h`](one_beam/beam_gate.h). It has no Arduino code in it, so `make test` can check it on a laptop.
+
+The last sketch prints something like this:
 
 ```
 Stage 1: roll a marble through the beam
 marble 1: blocked the beam for 12.4 ms
 marble 2: blocked the beam for 8.1 ms
 ```
-
-## The code
-
-- **`one_beam.ino`** uses an interrupt. A fast marble is gone in a few milliseconds, so the board notes the moment the beam changes instead of hoping to be looking at the time.
-- **`beam_gate.h`** turns those notes into marbles, and ignores blips under half a millisecond. It has no Arduino code in it, so `make test` can check it on a laptop.
 
 ## If it doesn't work
 

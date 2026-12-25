@@ -4,7 +4,7 @@
 #   board_port           print the board's serial port, or explain why not
 #   board_compile DIR    compile a sketch folder
 #   board_upload DIR     compile, then upload
-#   board_monitor        open the serial monitor (Ctrl+C to leave)
+#   board_monitor_cmd    print the serial monitor command, for a second terminal
 #
 # With more than one board plugged in, choose one: export BOARD_PORT=/dev/cu.usbmodem1101
 
@@ -34,8 +34,8 @@ board_upload() {
   arduino-cli upload -p "$port" --fqbn "$BOARD_FQBN" "$1"
 }
 
-board_monitor() {
+board_monitor_cmd() {
   local port
   port="$(board_port)" || return 1
-  arduino-cli monitor -p "$port" --config baudrate=115200
+  echo "arduino-cli monitor -p $port --config baudrate=115200"
 }

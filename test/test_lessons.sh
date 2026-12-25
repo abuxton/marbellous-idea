@@ -9,6 +9,9 @@ for lesson in stages/*/teach.sh; do
   assert_eq "$rc" "0" "$lesson --dry-run exits 0"
   assert_contains "$out" "All steps finished" "$lesson --dry-run reaches the end"
   assert_not_contains "$out" "── output ──" "$lesson --dry-run runs nothing"
+  assert_contains "$out" "Check before you power up" "$lesson checks the wiring before power goes on"
+  assert_contains "$out" "If it doesn't work" "$lesson has troubleshooting"
+  assert_contains "$out" "recap" "$lesson ends with a recap"
 done
 
 dir="$(mktemp -d)"

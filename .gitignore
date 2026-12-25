@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Arduino builds
+build/
+*.bin
+*.elf
+*.hex
+*.map
+
+# Wi-Fi passwords and other secrets
+secrets.h
+.env
+
+# Python (tools)
+.venv/
+__pycache__/

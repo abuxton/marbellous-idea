@@ -31,12 +31,31 @@ It measures 20.5 x 22.5 cm and stands 20 cm tall. That's printed on the photo; t
 - **There may be two ways down:** the zigzag ledges and the looping ramp.
 - **Lights show in three places:** white on the lower deck, red in the zigzag stack and blue-green by the gears. The kit probably comes with them.
 
-## Where the electronics go
+## Fitting the sensors and wires
 
-- **Nano ESP32: inside the base.** It's an open frame that sits flat on the desk, with wide gaps between the rails. The board is only [18 x 45 mm](https://store-usa.arduino.cc/nano-esp32), so it can sit on a small added tray, ideally under the raised lower deck, clear of the gears and crank.
-- **Not underneath:** there's no visible space below the frame. Short feet would make some if it's needed.
-- **Round LCD:** separate, on the desk.
-- **Wiring:** the full-size breadboard is for stages 1 and 2. From stage 3, use a mini breadboard or a small soldered board.
+Both boards stay outside the kit. Only small sensors, lights and thin wires go on the run, joined to an external box by plug-in cables.
+
+| Fitting | How | Best where |
+|---|---|---|
+| Up through the clear floor | Emitter under the floor, receiver on a small bridge above | There's open space above the track |
+| Across, through the wooden edges | 3 mm holes, with the emitter one side and the receiver the other | Between the stacked ledges, if the edges are tall enough |
+
+- **Sensors:** the ready-made beam pair has [20 x 10 x 8 mm](https://core-electronics.com.au/ir-break-beam-sensor-3mm-leds.html.plain.md) housings, bulky for a 20 cm model, so it's for the breadboard. On the run, use bare 3 mm parts: a [TEFT4300 receiver](https://uk.farnell.com/vishay/teft4300/phototransistor-t1/dp/1045526), which filters out daylight, and a [TSAL4400 emitter](https://uk.rs-online.com/web/p/ir-leds/6997629).
+- **Floor:** clear 3 mm acrylic passes [about 90% of this infrared](https://www.acrylite.co/resources/knowledge-base/article/can-you-explain-infrared-radiation-and-show-a-transmission-curve).
+- **Signal:** bare receivers read high when blocked, the opposite of the ready-made ones.
+
+### Wires
+
+- **Count:** six beam signals, one crank signal, 3.3V and ground: nine wires, so one 10-way ribbon cable.
+- **On the run:** 30 AWG wire. The sensors share 3.3V and ground, with a resistor of about 150 ohms at each emitter.
+- **Route:** along the outside of the wooden edges, down an upright to the base, then out at the side away from the crank. Keep clear of the gears, lift and swinging parts.
+- **Unplugging:** the wires end at a connector fixed to the base.
+- **Light strip:** its own three-wire cable, kept apart from the sensor cable.
+- **In the box:** a 10k resistor from each beam signal to 3.3V, and the level shifter for the lights.
+
+### When to fit them
+
+While building. Before assembling each track section, tape a beam to it and roll a marble through by hand. Fix it with removable tape or a small clip once it counts reliably, and leave some slack.
 
 ## Sensing
 
@@ -81,5 +100,5 @@ Six beams: hopper exit, top of the lift, the start and end of the zigzag ledges,
 - [ ] Marble size and how many, and whether a magnet picks them up
 - [ ] How marbles are lifted, and whether they arrive one at a time
 - [ ] Whether there are two ways down, and where they split and rejoin
-- [ ] Where the marbles collect (the hopper), and room above and below the clear floor for a beam pair
+- [ ] Where the marbles collect (the hopper), the height of the wooden edges, and the gap between the stacked ledges
 - [ ] How the built-in lights are powered, and whether they come off easily
